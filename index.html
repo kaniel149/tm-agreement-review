@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>סקירת הסכם מייסדים — Solar × TM</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --surface2: #1a1a26;
+  --border: #2a2a3a;
+  --text: #e8e8f0;
+  --text-dim: #8888a0;
+  --accent: #4f8cff;
+  --red: #ff4f5e;
+  --orange: #ff9f43;
+  --green: #2ed573;
+  --yellow: #ffd93d;
+  --purple: #a855f7;
+}
+
+body {
+  font-family: 'Heebo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  height: 100vh;
+}
+
+.presentation {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.progress-bar {
+  height: 3px;
+  background: var(--surface2);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--purple));
+  transition: width 0.4s ease;
+}
+
+.slide-container {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 80px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.slide.active {
+  display: flex;
+  opacity: 1;
+}
+
+.slide-number {
+  position: absolute;
+  bottom: 30px;
+  left: 40px;
+  font-size: 14px;
+  color: var(--text-dim);
+  font-weight: 300;
+}
+
+/* Title Slide */
+.slide.title-slide {
+  align-items: center;
+  text-align: center;
+  background: radial-gradient(ellipse at center, #1a1a2e 0%, var(--bg) 70%);
+}
+
+.slide.title-slide h1 {
+  font-size: 52px;
+  font-weight: 900;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, var(--accent), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.slide.title-slide .subtitle {
+  font-size: 22px;
+  color: var(--text-dim);
+  font-weight: 300;
+  margin-bottom: 40px;
+}
+
+.slide.title-slide .meta {
+  font-size: 14px;
+  color: var(--text-dim);
+  opacity: 0.6;
+}
+
+/* Section headers */
+h2 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+h2 .badge {
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+h2 .badge.critical { background: rgba(255,79,94,0.15); color: var(--red); }
+h2 .badge.warning { background: rgba(255,159,67,0.15); color: var(--orange); }
+h2 .badge.info { background: rgba(79,140,255,0.15); color: var(--accent); }
+h2 .badge.missing { background: rgba(168,85,247,0.15); color: var(--purple); }
+
+h3 {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-dim);
+  margin-bottom: 24px;
+}
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.cards.three-col {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.card.full {
+  grid-column: 1 / -1;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-title .icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.card p, .card li {
+  font-size: 15px;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+
+.card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.card ul li {
+  padding: 4px 0;
+  padding-right: 20px;
+  position: relative;
+}
+
+.card ul li::before {
+  content: '→';
+  position: absolute;
+  right: 0;
+  color: var(--accent);
+  font-size: 12px;
+}
+
+/* Status indicators */
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.status-row:last-child { border-bottom: none; }
+
+.status-label {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.status-value {
+  font-size: 14px;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.status-value.bad { background: rgba(255,79,94,0.15); color: var(--red); }
+.status-value.warn { background: rgba(255,159,67,0.15); color: var(--orange); }
+.status-value.ok { background: rgba(46,213,115,0.15); color: var(--green); }
+.status-value.neutral { background: rgba(136,136,160,0.15); color: var(--text-dim); }
+
+/* Comparison */
+.comparison {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.comp-side {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+}
+
+.comp-side.problem { border-color: rgba(255,79,94,0.3); }
+.comp-side.solution { border-color: rgba(46,213,115,0.3); }
+
+.comp-side h4 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.comp-side.problem h4 { color: var(--red); }
+.comp-side.solution h4 { color: var(--green); }
+
+.comp-arrow {
+  display: flex;
+  align-items: center;
+  font-size: 28px;
+  color: var(--text-dim);
+  padding-top: 40px;
+}
+
+/* Big number */
+.big-stat {
+  text-align: center;
+  padding: 20px;
+}
+
+.big-stat .number {
+  font-size: 56px;
+  font-weight: 900;
+}
+
+.big-stat .label {
+  font-size: 14px;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+
+/* Risk meter */
+.risk-meter {
+  display: flex;
+  gap: 4px;
+  margin: 16px 0;
+}
+
+.risk-bar {
+  height: 8px;
+  flex: 1;
+  border-radius: 4px;
+  background: var(--surface2);
+}
+
+.risk-bar.filled.r { background: var(--red); }
+.risk-bar.filled.o { background: var(--orange); }
+.risk-bar.filled.y { background: var(--yellow); }
+
+/* Navigation */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 40px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.nav button {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-family: 'Heebo', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nav button:hover { background: var(--border); }
+.nav button:disabled { opacity: 0.3; cursor: default; }
+
+.nav .slide-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.nav .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--surface2);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.nav .dot.active {
+  background: var(--accent);
+  width: 24px;
+  border-radius: 4px;
+}
+
+/* Visual diagram */
+.org-chart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.org-row {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+
+.org-box {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 28px;
+  text-align: center;
+  min-width: 160px;
+}
+
+.org-box.you { border-color: var(--accent); }
+.org-box.them { border-color: var(--orange); }
+.org-box.danger { border-color: var(--red); }
+
+.org-box .name {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.org-box .role {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.org-line {
+  width: 2px;
+  height: 24px;
+  background: var(--border);
+}
+
+.vs-text {
+  font-size: 20px;
+  color: var(--text-dim);
+  font-weight: 300;
+}
+
+/* Checklist */
+.checklist {
+  list-style: none;
+  padding: 0;
+}
+
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.checklist li:last-child { border-bottom: none; }
+
+.check-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.check-icon.red { background: rgba(255,79,94,0.15); color: var(--red); }
+.check-icon.orange { background: rgba(255,159,67,0.15); color: var(--orange); }
+.check-icon.purple { background: rgba(168,85,247,0.15); color: var(--purple); }
+.check-icon.blue { background: rgba(79,140,255,0.15); color: var(--accent); }
+
+/* Highlight text */
+.highlight { color: var(--accent); font-weight: 700; }
+.highlight-red { color: var(--red); font-weight: 700; }
+.highlight-green { color: var(--green); font-weight: 700; }
+.highlight-orange { color: var(--orange); font-weight: 700; }
+
+/* Summary grid */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.summary-item {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+
+.summary-item .num {
+  font-size: 42px;
+  font-weight: 900;
+}
+
+.summary-item .num.red { color: var(--red); }
+.summary-item .num.orange { color: var(--orange); }
+.summary-item .num.purple { color: var(--purple); }
+.summary-item .num.blue { color: var(--accent); }
+
+.summary-item .desc {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+
+@media (max-width: 900px) {
+  .slide { padding: 30px 24px; }
+  h2 { font-size: 26px; }
+  .cards { grid-template-columns: 1fr; }
+  .cards.three-col { grid-template-columns: 1fr; }
+  .comparison { grid-template-columns: 1fr; }
+  .comp-arrow { display: none; }
+  .summary-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<div class="presentation">
+  <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+  <div class="slide-container">
+
+    <!-- SLIDE 1: Title -->
+    <div class="slide title-slide active" data-slide="0">
+      <h1>סקירת הסכם מייסדים</h1>
+      <div class="subtitle">Kaniel × TM — חברת סולאר בתאילנד</div>
+      <div style="display:flex;gap:40px;margin:30px 0;">
+        <div class="big-stat">
+          <div class="number" style="color:var(--accent)">50/50</div>
+          <div class="label">חלוקת מניות</div>
+        </div>
+        <div class="big-stat">
+          <div class="number" style="color:var(--orange)">1:2</div>
+          <div class="label">דירקטורים (Kaniel:TM)</div>
+        </div>
+        <div class="big-stat">
+          <div class="number" style="color:var(--red)">5</div>
+          <div class="label">בעיות קריטיות</div>
+        </div>
+      </div>
+      <div class="meta">מרץ 2026 · מסמך פנימי</div>
+      <div class="slide-number">1 / 11</div>
+    </div>
+
+    <!-- SLIDE 2: Overview -->
+    <div class="slide" data-slide="1">
+      <h2>מה יש על השולחן</h2>
+      <h3>סיכום המבנה הנוכחי של ההסכם</h3>
+      <div class="cards">
+        <div class="card">
+          <div class="card-title"><div class="icon" style="background:rgba(79,140,255,0.15);color:var(--accent)">🏢</div> החברה</div>
+          <ul>
+            <li>חברה תאילנדית (retainment resort + סולאר)</li>
+            <li>הון רשום: 100,000 THB</li>
+            <li>1,000,000 מניות רגילות</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="icon" style="background:rgba(168,85,247,0.15);color:var(--purple)">👥</div> הצדדים</div>
+          <ul>
+            <li><strong>Kaniel</strong> — CEO, ניהול כללי</li>
+            <li><strong>TM</strong> — 4 אנשים (Chandet, Omer, Moshe, Jonathan)</li>
+            <li>TM = פיתוח, קרקע, תשתית, ביצוע</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="icon" style="background:rgba(46,213,115,0.15);color:var(--green)">📊</div> חלוקה</div>
+          <ul>
+            <li>Kaniel: 500,000 מניות (50%)</li>
+            <li>TM: 500,000 מניות (50%)</li>
+            <li>אין vesting — מניות מיידיות</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="icon" style="background:rgba(255,159,67,0.15);color:var(--orange)">⚖️</div> שליטה</div>
+          <ul>
+            <li>דירקטוריון: Kaniel 1, TM 2</li>
+            <li>חתימה: Kaniel + נציג TM (על הכל)</li>
+            <li>החלטות ברוב רגיל</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-number">2 / 11</div>
+    </div>
+
+    <!-- SLIDE 3: Critical #1 — Board Control -->
+    <div class="slide" data-slide="2">
+      <h2><span class="badge critical">קריטי #1</span> דירקטוריון — אתה במיעוט</h2>
+      <div class="comparison">
+        <div class="comp-side problem">
+          <h4>⚠️ מה כתוב עכשיו</h4>
+          <ul>
+            <li style="color:var(--text-dim);list-style:none;padding:6px 0">כל בעל מניות עם 20%+ ממנה דירקטור אחד לכל 20%</li>
+            <li style="color:var(--text-dim);list-style:none;padding:6px 0">TM (50%) = <span class="highlight-red">2 דירקטורים</span></li>
+            <li style="color:var(--text-dim);list-style:none;padding:6px 0">Kaniel (50%) = <span class="highlight-red">1 דירקטור</span> בלבד</li>
+            <li style="color:var(--text-dim);list-style:none;padding:6px 0">הצבעה לפי מניות — אבל 2:1 נוכחות</li>
+            <li style="color:var(--text-dim);list-style:none;padding:6px 0"><strong>TM שולט בכל החלטה תפעולית</strong></li>
+          </ul>
+        </div>
+        <div class="comp-arrow">←</div>
+        <div class="comp-side solution">
+          <h4>✅ מה צריך לדרוש</h4>
+          <ul>
+            <li style="color:var(--text-dim);list-style:none;padding:6px 0"><span class="highlight-green">2 דירקטורים לכל צד</span> (2:2)</li>
+            <li style="color:var(--text-dim);list-style:none;padding:6px 0">דירקטור חיצוני מוסכם כ-tiebreaker</li>
+            <li style="color:var(--text-dim);list-style:none;padding:6px 0">או: החלטות דירקטוריון דורשות <span class="highlight-green">רוב שכולל דירקטור מכל צד</span></li>
+            <li style="color:var(--text-dim);list-style:none;padding:6px 0">CEO (Kaniel) מקבל casting vote על תפעול שוטף</li>
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top:24px;padding:16px;background:rgba(255,79,94,0.08);border-radius:8px;border:1px solid rgba(255,79,94,0.2)">
+        <strong style="color:var(--red)">למה זה קריטי:</strong>
+        <span style="color:var(--text-dim)"> אתה CEO עם 50% מניות — אבל הדירקטוריון יכול לפטר אותך, לשנות תנאים, להקצות שכר, ולהחליט על כל פעולה. ב-2:1 אתה תמיד בהפסד.</span>
+      </div>
+      <div class="slide-number">3 / 11</div>
+    </div>
+
+    <!-- SLIDE 4: Critical #2 — No Vesting -->
+    <div class="slide" data-slide="3">
+      <h2><span class="badge critical">קריטי #2</span> אין Vesting — אפס</h2>
+      <div class="comparison">
+        <div class="comp-side problem">
+          <h4>⚠️ מצב נוכחי</h4>
+          <ul>
+            <li style="color:var(--text-dim);list-style:none;padding:8px 0">הכותרת אומרת "Vesting Schedule"</li>
+            <li style="color:var(--text-dim);list-style:none;padding:8px 0">אבל <span class="highlight-red">אין מנגנון vesting בפנים</span></li>
+            <li style="color:var(--text-dim);list-style:none;padding:8px 0">כל המניות — מיום הראשון</li>
+            <li style="color:var(--text-dim);list-style:none;padding:8px 0">מישהו עוזב אחרי שבוע? שומר 50%</li>
+            <li style="color:var(--text-dim);list-style:none;padding:8px 0">שום תמריץ להישאר ולעבוד</li>
+          </ul>
+        </div>
+        <div class="comp-arrow">←</div>
+        <div class="comp-side solution">
+          <h4>✅ תקן סטנדרטי</h4>
+          <ul>
+            <li style="color:var(--text-dim);list-style:none;padding:8px 0"><span class="highlight-green">4 שנים vesting</span></li>
+            <li style="color:var(--text-dim);list-style:none;padding:8px 0"><span class="highlight-green">Cliff של 12 חודשים</span> (0% לפני שנה)</li>
+            <li style="color:var(--text-dim);list-style:none;padding:8px 0">אחרי cliff: 1/48 כל חודש</li>
+            <li style="color:var(--text-dim);list-style:none;padding:8px 0">Acceleration מלא ב-Change of Control</li>
+            <li style="color:var(--text-dim);list-style:none;padding:8px 0">Good Leaver / Bad Leaver מנגנון</li>
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top:24px;display:flex;gap:16px;">
+        <div style="flex:1;padding:16px;background:var(--surface);border-radius:8px;border:1px solid var(--border);text-align:center;">
+          <div style="font-size:24px;font-weight:900;color:var(--red)">חודש 1</div>
+          <div style="color:var(--text-dim);font-size:13px">עוזב → 500K מניות</div>
+        </div>
+        <div style="flex:1;padding:16px;background:var(--surface);border-radius:8px;border:1px solid var(--border);text-align:center;">
+          <div style="font-size:24px;font-weight:900;color:var(--orange)">שנה 1</div>
+          <div style="color:var(--text-dim);font-size:13px">צריך להיות → 125K (cliff)</div>
+        </div>
+        <div style="flex:1;padding:16px;background:var(--surface);border-radius:8px;border:1px solid var(--border);text-align:center;">
+          <div style="font-size:24px;font-weight:900;color:var(--green)">שנה 4</div>
+          <div style="color:var(--text-dim);font-size:13px">הכל → 500K מניות</div>
+        </div>
+      </div>
+      <div class="slide-number">4 / 11</div>
+    </div>
+
+    <!-- SLIDE 5: Critical #3 — Joint Signature -->
+    <div class="slide" data-slide="4">
+      <h2><span class="badge critical">קריטי #3</span> חתימה משותפת על הכל</h2>
+      <h3>סעיף 6.3 — כל פעולה דורשת Kaniel + נציג TM</h3>
+      <div class="cards">
+        <div class="card">
+          <div class="card-title" style="color:var(--red)">הבעיה</div>
+          <ul>
+            <li>כל סכום, כל חוזה, כל פעולה בנקאית — חתימה כפולה</li>
+            <li>TM = 4 אנשים. מי חותם? Chandet? Omer? כולם?</li>
+            <li>אם נציג TM בחו"ל / לא זמין — החברה משותקת</li>
+            <li>CEO לא יכול לשלם חשבון חשמל בלי חתימה שנייה</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title" style="color:var(--green)">הפתרון</div>
+          <ul>
+            <li><strong>Tier 1:</strong> עד 100K THB — CEO חותם לבד</li>
+            <li><strong>Tier 2:</strong> 100K-500K THB — CEO + נציג TM</li>
+            <li><strong>Tier 3:</strong> מעל 500K THB — אישור דירקטוריון</li>
+            <li>הגדרת <strong>נציג TM אחד מוסמך</strong> + ממלא מקום</li>
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top:20px;padding:16px;background:rgba(255,159,67,0.08);border-radius:8px;border:1px solid rgba(255,159,67,0.2)">
+        <strong style="color:var(--orange)">שאלה ל-TM:</strong>
+        <span style="color:var(--text-dim)"> מי מ-4 האנשים הוא ה"representative designated by TM"? צריך להיות ברור בהסכם.</span>
+      </div>
+      <div class="slide-number">5 / 11</div>
+    </div>
+
+    <!-- SLIDE 6: Critical #4 — No Deadlock -->
+    <div class="slide" data-slide="5">
+      <h2><span class="badge critical">קריטי #4</span> אין מנגנון Deadlock</h2>
+      <h3>50/50 + דירקטוריון 2:1 = מתכון לשיתוק</h3>
+      <div class="cards three-col">
+        <div class="card">
+          <div class="card-title">תרחיש 1</div>
+          <p>Kaniel רוצה למנות עובד. TM מתנגד. אין רוב — <span class="highlight-red">שיתוק</span>.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">תרחיש 2</div>
+          <p>TM רוצה לשנות כיוון עסקי. Kaniel מתנגד. אין רוב באסיפה — <span class="highlight-red">שיתוק</span>.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">תרחיש 3</div>
+          <p>חילוקי דעות על חלוקת רווחים. שניהם 50%. <span class="highlight-red">אין מוצא</span>.</p>
+        </div>
+      </div>
+      <div style="margin-top:24px;">
+        <div class="card full">
+          <div class="card-title" style="color:var(--green)">מנגנונים שחייבים להוסיף</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:12px;">
+            <div>
+              <strong style="color:var(--accent)">שלב 1: משא ומתן</strong>
+              <p style="color:var(--text-dim);font-size:14px;margin-top:6px">30 יום לניסיון פתרון ישיר בין הצדדים</p>
+            </div>
+            <div>
+              <strong style="color:var(--accent)">שלב 2: גישור</strong>
+              <p style="color:var(--text-dim);font-size:14px;margin-top:6px">מגשר מוסכם / מומחה תעשייה. 60 יום.</p>
+            </div>
+            <div>
+              <strong style="color:var(--accent)">שלב 3: Buy-Sell</strong>
+              <p style="color:var(--text-dim);font-size:14px;margin-top:6px">"Texas Shootout" — צד אחד מציע מחיר, השני בוחר לקנות או למכור</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-number">6 / 11</div>
+    </div>
+
+    <!-- SLIDE 7: Critical #5 — TM is 4 people -->
+    <div class="slide" data-slide="6">
+      <h2><span class="badge critical">קריטי #5</span> TM = 4 אנשים. מי זה בעצם?</h2>
+      <div class="org-chart" style="margin-bottom:24px;">
+        <div class="org-row">
+          <div class="org-box you">
+            <div class="name">Kaniel</div>
+            <div class="role">CEO · 50% · 1 דירקטור</div>
+          </div>
+          <div class="vs-text">vs</div>
+          <div class="org-box them">
+            <div class="name">TM</div>
+            <div class="role">Dev & Ops · 50% · 2 דירקטורים</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:0;">
+          <div style="width:200px"></div>
+          <div style="width:60px"></div>
+          <div class="org-line"></div>
+        </div>
+        <div class="org-row" style="gap:16px;">
+          <div class="org-box danger" style="min-width:120px;padding:12px 16px;">
+            <div class="name" style="font-size:15px">Chandet</div>
+            <div class="role">?</div>
+          </div>
+          <div class="org-box danger" style="min-width:120px;padding:12px 16px;">
+            <div class="name" style="font-size:15px">Omer</div>
+            <div class="role">?</div>
+          </div>
+          <div class="org-box danger" style="min-width:120px;padding:12px 16px;">
+            <div class="name" style="font-size:15px">Moshe</div>
+            <div class="role">?</div>
+          </div>
+          <div class="org-box danger" style="min-width:120px;padding:12px 16px;">
+            <div class="name" style="font-size:15px">Jonathan</div>
+            <div class="role">?</div>
+          </div>
+        </div>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="card-title" style="color:var(--red)">שאלות פתוחות</div>
+          <ul>
+            <li>מי מחליט בשם TM? רוב? פה אחד?</li>
+            <li>מה החלוקה הפנימית ביניהם? 4×12.5%?</li>
+            <li>האם יש הסכם פנימי בין 4 חברי TM?</li>
+            <li>מה קורה אם אחד עוזב? TM עדיין 50%?</li>
+            <li>מי ה-2 דירקטורים? קבועים או מתחלפים?</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title" style="color:var(--green)">מה לדרוש</div>
+          <ul>
+            <li>TM צריך להיות חברה רשומה (Holding) עם הסכם פנימי</li>
+            <li>או: 4 חתימות נפרדות על Founders Agreement</li>
+            <li>נציג מוסמך אחד לכל ההחלטות + ייפוי כוח</li>
+            <li>מנגנון אם חבר TM עוזב (forced buyback?)</li>
+            <li>Vesting נפרד לכל חבר TM</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-number">7 / 11</div>
+    </div>
+
+    <!-- SLIDE 8: Missing Clauses -->
+    <div class="slide" data-slide="7">
+      <h2><span class="badge missing">חסר</span> סעיפים שלא קיימים בהסכם</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="card-title" style="color:var(--purple)">קניין רוחני (IP)</div>
+          <p>אין סעיף IP Assignment. מי הבעלים של הטכנולוגיה, עיצובים, מותג, תוכנה? כל IP שנוצר חייב להיות שייך לחברה.</p>
+        </div>
+        <div class="card">
+          <div class="card-title" style="color:var(--purple)">מימון ראשוני</div>
+          <p>אין סעיף initial funding. מי שם כסף ביום הראשון? כמה? מה התנאים? הלוואת בעלים? equity?</p>
+        </div>
+        <div class="card">
+          <div class="card-title" style="color:var(--purple)">פירוק / יציאה</div>
+          <p>אין מנגנון dissolution. מה קורה אם הפרויקט נכשל? מי מקבל מה? סדר עדיפויות?</p>
+        </div>
+        <div class="card">
+          <div class="card-title" style="color:var(--purple)">Anti-Dilution</div>
+          <p>אין הגנה מדילול. אם מגייסים כסף חיצוני, אין weighted average protection או full ratchet.</p>
+        </div>
+        <div class="card">
+          <div class="card-title" style="color:var(--purple)">לוח זמנים לשכר</div>
+          <p>"כשיהיה מספיק כסף" — מי מחליט? הדירקטוריון (שלהם 2:1). צריך milestones ברורים או timeline.</p>
+        </div>
+        <div class="card">
+          <div class="card-title" style="color:var(--purple)">הערכת שווי תרומות</div>
+          <p>TM מביא קרקע/נכסים? Kaniel מביא know-how? צריך valuation של מה כל צד תורם, מתועד.</p>
+        </div>
+      </div>
+      <div class="slide-number">8 / 11</div>
+    </div>
+
+    <!-- SLIDE 9: Warnings -->
+    <div class="slide" data-slide="8">
+      <h2><span class="badge warning">אזהרות</span> דברים שעובדים נגדך</h2>
+      <div style="margin-bottom:20px;">
+        <div class="status-row">
+          <span class="status-label">Non-Compete: 24 חודשים אחרי עזיבה</span>
+          <span class="status-value warn">רחב מדי</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">סודיות: ללא הגבלת זמן</span>
+          <span class="status-value ok">סטנדרטי</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">Bring-Along: 70% מפעיל מכירה כפויה</span>
+          <span class="status-value neutral">לא רלוונטי כרגע (50/50)</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">העברת מניות: צריך אישור דירקטוריון</span>
+          <span class="status-value warn">TM שולט (2:1)</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">סעיף 4.4: עובד-מעביד → שיפוי מלא</span>
+          <span class="status-value warn">סיכון אישי</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">ROFR + Tag-Along: 14 יום להחלטה</span>
+          <span class="status-value ok">סטנדרטי</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">דין חל: ריק (________)</span>
+          <span class="status-value bad">חייב למלא</span>
+        </div>
+      </div>
+      <div class="cards">
+        <div class="card full">
+          <div class="card-title" style="color:var(--orange)">Non-Compete — מה לתקן</div>
+          <p>24 חודשים על "products similar or competitive" — זה כולל כל עסק סולארי. אם אתה עוזב, לא תוכל לעבוד ב-Navitas. <strong>צריך לצמצם:</strong> רק תאילנד, רק resort+solar combo, או 12 חודשים מקסימום.</p>
+        </div>
+      </div>
+      <div class="slide-number">9 / 11</div>
+    </div>
+
+    <!-- SLIDE 10: Typos & Technical -->
+    <div class="slide" data-slide="9">
+      <h2><span class="badge info">טכני</span> טעויות ופרטים חסרים</h2>
+      <div class="cards">
+        <div class="card">
+          <div class="card-title">טעות בטבלת מניות</div>
+          <p>כתוב <span class="highlight-red">"five hundred and ten thousand"</span> (510K) אבל המספר הוא 500,000. צריך לתקן ל-"five hundred thousand".</p>
+        </div>
+        <div class="card">
+          <div class="card-title">דירקטוריון — 5 או 4?</div>
+          <p>כתוב <span class="highlight-red">"up to 5 (four)"</span> — הספרה אומרת 5 אבל במילים כתוב four. סתירה.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">State of ___</div>
+          <p>שם המדינה ריק בכל מקום. תאילנד? ישראל? פלורידה? זה משפיע על כל ההסכם — מיסוי, חוק חברות, זכויות.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Exhibit A חסר</div>
+          <p>Articles of Association — מצוין כנספח אבל לא מצורף. זה המסמך שקובע את כללי החברה בפועל.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">שם החברה</div>
+          <p>"_______________ Ltd." — טרם נקבע. לוודא שהשם מאושר ע"י הרשם לפני חתימה.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Section references שגויים</div>
+          <p>ROFR מפנה ל-"Section 8.2" אבל המספור בהסכם הוא Section 10.3. צריך review של כל ההפניות.</p>
+        </div>
+      </div>
+      <div class="slide-number">10 / 11</div>
+    </div>
+
+    <!-- SLIDE 11: Action Items -->
+    <div class="slide" data-slide="10">
+      <h2>צ'קליסט לפני חתימה</h2>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <div class="num red">5</div>
+          <div class="desc">קריטי — חייב לתקן</div>
+        </div>
+        <div class="summary-item">
+          <div class="num orange">3</div>
+          <div class="desc">אזהרות — מומלץ לשנות</div>
+        </div>
+        <div class="summary-item">
+          <div class="num purple">6</div>
+          <div class="desc">סעיפים חסרים</div>
+        </div>
+        <div class="summary-item">
+          <div class="num blue">6</div>
+          <div class="desc">טעויות טכניות</div>
+        </div>
+      </div>
+      <ul class="checklist">
+        <li><span class="check-icon red">!</span><span><strong>דירקטוריון 2:2</strong> + דירקטור חיצוני או casting vote ל-CEO</span></li>
+        <li><span class="check-icon red">!</span><span><strong>הוסף Vesting</strong> — 4 שנים, cliff שנה, לשני הצדדים</span></li>
+        <li><span class="check-icon red">!</span><span><strong>Threshold לחתימות</strong> — CEO חותם לבד עד סכום מוסכם</span></li>
+        <li><span class="check-icon red">!</span><span><strong>מנגנון Deadlock</strong> — משא ומתן → גישור → buy-sell</span></li>
+        <li><span class="check-icon red">!</span><span><strong>הגדר מי TM</strong> — נציג מוסמך, הסכם פנימי, או 4 חתימות נפרדות</span></li>
+        <li><span class="check-icon purple">+</span><span><strong>הוסף IP Assignment</strong> — כל הקניין הרוחני שייך לחברה</span></li>
+        <li><span class="check-icon purple">+</span><span><strong>הוסף Initial Funding</strong> — מי שם כסף, כמה, באיזה תנאים</span></li>
+        <li><span class="check-icon purple">+</span><span><strong>הוסף Exit / Dissolution</strong> — מה קורה כשזה נגמר</span></li>
+        <li><span class="check-icon orange">⚡</span><span><strong>צמצם Non-Compete</strong> — רק תאילנד, רק resort-solar, מקסימום 12 חודש</span></li>
+        <li><span class="check-icon blue">✎</span><span><strong>תקן טעויות</strong> — מספרי מניות, section references, דין חל</span></li>
+      </ul>
+      <div style="margin-top:20px;padding:16px;background:rgba(79,140,255,0.08);border-radius:8px;border:1px solid rgba(79,140,255,0.2)">
+        <strong style="color:var(--accent)">המלצה:</strong>
+        <span style="color:var(--text-dim)"> תעביר לעו"ד שלך עם הצ'קליסט הזה לפני שאתה חוזר ל-TM. אל תחתום לפני שכל 5 הקריטיים מתוקנים.</span>
+      </div>
+      <div class="slide-number">11 / 11</div>
+    </div>
+
+  </div>
+
+  <!-- Navigation -->
+  <div class="nav">
+    <button id="prevBtn" onclick="navigate(-1)" disabled>→ הקודם</button>
+    <div class="slide-dots" id="dots"></div>
+    <button id="nextBtn" onclick="navigate(1)">הבא ←</button>
+  </div>
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll('.slide');
+const total = slides.length;
+const dotsContainer = document.getElementById('dots');
+const progress = document.getElementById('progress');
+
+// Create dots
+for (let i = 0; i < total; i++) {
+  const dot = document.createElement('div');
+  dot.className = 'dot' + (i === 0 ? ' active' : '');
+  dot.onclick = () => goTo(i);
+  dotsContainer.appendChild(dot);
+}
+
+function goTo(n) {
+  slides[current].classList.remove('active');
+  dotsContainer.children[current].classList.remove('active');
+  current = n;
+  slides[current].classList.add('active');
+  dotsContainer.children[current].classList.add('active');
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === total - 1;
+  progress.style.width = ((current + 1) / total * 100) + '%';
+}
+
+function navigate(dir) {
+  const next = current + dir;
+  if (next >= 0 && next < total) goTo(next);
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    // In RTL: ArrowLeft = next, ArrowRight = prev
+    navigate(e.key === 'ArrowLeft' ? 1 : -1);
+  }
+});
+</script>
+
+</body>
+</html>

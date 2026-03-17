@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הסכם מייסדים — סקירה מלאה בעברית</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --surface2: #1a1a26;
+  --border: #2a2a3a;
+  --text: #e8e8f0;
+  --dim: #8888a0;
+  --accent: #4f8cff;
+  --red: #ff4f5e;
+  --orange: #ff9f43;
+  --green: #2ed573;
+  --yellow: #ffd93d;
+  --purple: #a855f7;
+}
+
+body {
+  font-family: 'Heebo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  height: 100vh;
+}
+
+.presentation { height: 100vh; display: flex; flex-direction: column; }
+
+.progress-bar { height: 3px; background: var(--surface2); position: fixed; top: 0; left: 0; right: 0; z-index: 100; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--purple)); transition: width 0.4s ease; }
+
+.slide-container { flex: 1; overflow: hidden; position: relative; }
+
+.slide {
+  position: absolute; inset: 0;
+  display: none; flex-direction: column; justify-content: flex-start;
+  padding: 50px 70px;
+  opacity: 0; transition: opacity 0.4s ease;
+  overflow-y: auto;
+}
+.slide.active { display: flex; opacity: 1; }
+
+.slide-number {
+  position: fixed; bottom: 70px; left: 40px;
+  font-size: 13px; color: var(--dim); font-weight: 300; z-index: 50;
+}
+
+/* Typography */
+h1 { font-size: 44px; font-weight: 900; margin-bottom: 12px; }
+h1.gradient { background: linear-gradient(135deg, var(--accent), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+h2 { font-size: 32px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; }
+h3 { font-size: 18px; font-weight: 400; color: var(--dim); margin-bottom: 24px; line-height: 1.5; }
+
+.badge { font-size: 12px; padding: 3px 10px; border-radius: 16px; font-weight: 500; white-space: nowrap; }
+.badge.section { background: rgba(79,140,255,0.15); color: var(--accent); }
+.badge.critical { background: rgba(255,79,94,0.15); color: var(--red); }
+.badge.warning { background: rgba(255,159,67,0.15); color: var(--orange); }
+.badge.ok { background: rgba(46,213,115,0.15); color: var(--green); }
+.badge.new { background: rgba(168,85,247,0.15); color: var(--purple); }
+
+/* Content blocks */
+.section-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px 26px;
+  margin-bottom: 16px;
+}
+
+.section-block.highlight-red { border-color: rgba(255,79,94,0.3); }
+.section-block.highlight-green { border-color: rgba(46,213,115,0.3); }
+.section-block.highlight-orange { border-color: rgba(255,159,67,0.3); }
+.section-block.highlight-purple { border-color: rgba(168,85,247,0.3); }
+
+.block-title {
+  font-size: 15px; font-weight: 700; margin-bottom: 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.block-content { font-size: 14.5px; color: var(--dim); line-height: 1.8; }
+.block-content strong { color: var(--text); }
+
+.block-content ul { list-style: none; padding: 0; }
+.block-content ul li { padding: 3px 0 3px 0; position: relative; padding-right: 18px; }
+.block-content ul li::before { content: '•'; position: absolute; right: 0; color: var(--accent); }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+/* Original vs Hebrew */
+.orig-he { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.orig-side, .he-side {
+  padding: 18px 22px; font-size: 14px; line-height: 1.8;
+}
+.orig-side { background: var(--surface); border-left: 1px solid var(--border); border-radius: 12px 0 0 12px; color: var(--dim); direction: ltr; text-align: left; font-family: 'Georgia', serif; font-style: italic; }
+.he-side { background: var(--surface2); border-radius: 0 12px 12px 0; }
+
+/* Alert box */
+.alert {
+  padding: 14px 18px; border-radius: 8px; margin-top: 12px;
+  font-size: 14px; line-height: 1.6;
+}
+.alert.red { background: rgba(255,79,94,0.08); border: 1px solid rgba(255,79,94,0.2); }
+.alert.orange { background: rgba(255,159,67,0.08); border: 1px solid rgba(255,159,67,0.2); }
+.alert.green { background: rgba(46,213,115,0.08); border: 1px solid rgba(46,213,115,0.2); }
+.alert.blue { background: rgba(79,140,255,0.08); border: 1px solid rgba(79,140,255,0.2); }
+.alert.purple { background: rgba(168,85,247,0.08); border: 1px solid rgba(168,85,247,0.2); }
+
+.alert strong { margin-left: 6px; }
+.alert strong.red { color: var(--red); }
+.alert strong.orange { color: var(--orange); }
+.alert strong.green { color: var(--green); }
+.alert strong.blue { color: var(--accent); }
+.alert strong.purple { color: var(--purple); }
+
+/* Nav */
+.nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 40px; background: var(--surface); border-top: 1px solid var(--border);
+}
+.nav button {
+  background: var(--surface2); border: 1px solid var(--border); color: var(--text);
+  padding: 10px 24px; border-radius: 8px; font-family: 'Heebo'; font-size: 14px; cursor: pointer;
+}
+.nav button:hover { background: var(--border); }
+.nav button:disabled { opacity: 0.3; cursor: default; }
+.nav .dots { display: flex; gap: 5px; }
+.nav .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--surface2); cursor: pointer; transition: all 0.3s; }
+.nav .dot.active { background: var(--accent); width: 22px; border-radius: 4px; }
+
+.r { color: var(--red); } .o { color: var(--orange); } .g { color: var(--green); } .b { color: var(--accent); } .p { color: var(--purple); }
+
+@media (max-width: 900px) {
+  .slide { padding: 24px 20px; }
+  .two-col, .three-col { grid-template-columns: 1fr; }
+  .orig-he { grid-template-columns: 1fr; }
+  h2 { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="presentation">
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+<div class="slide-container">
+
+<!-- ==================== SLIDE 1: TITLE ==================== -->
+<div class="slide active" data-slide="0" style="justify-content:center;align-items:center;text-align:center;background:radial-gradient(ellipse at center,#1a1a2e 0%,var(--bg) 70%)">
+  <h1 class="gradient" style="font-size:48px;">הסכם מייסדים — סקירה מלאה</h1>
+  <h3 style="max-width:600px;text-align:center;">Kaniel × TM · חברת סולאר · תאילנד</h3>
+  <div style="display:flex;gap:30px;margin:30px 0;">
+    <div style="text-align:center;"><div style="font-size:48px;font-weight:900;" class="b">12</div><div style="font-size:13px;color:var(--dim)">סעיפים בהסכם</div></div>
+    <div style="text-align:center;"><div style="font-size:48px;font-weight:900;" class="r">5</div><div style="font-size:13px;color:var(--dim)">בעיות קריטיות</div></div>
+    <div style="text-align:center;"><div style="font-size:48px;font-weight:900;" class="p">6</div><div style="font-size:13px;color:var(--dim)">סעיפים חסרים</div></div>
+    <div style="text-align:center;"><div style="font-size:48px;font-weight:900;" class="g">10</div><div style="font-size:13px;color:var(--dim)">תיקונים מוצעים</div></div>
+  </div>
+  <div style="font-size:13px;color:var(--dim);opacity:0.5;">מרץ 2026 · מסמך פנימי · חצים לניווט</div>
+  <div class="slide-number">1 / 20</div>
+</div>
+
+<!-- ==================== SLIDE 2: PREAMBLE ==================== -->
+<div class="slide" data-slide="1">
+  <h2><span class="badge section">סעיף 1</span> מבוא — מי הצדדים</h2>
+  <h3>הפתיחה של ההסכם — מי חותם ועל מה</h3>
+
+  <div class="section-block">
+    <div class="block-title">מה כתוב (תרגום)</div>
+    <div class="block-content">
+      <p>ההסכם נחתם בין <strong>קניאל</strong> (ת.ז. ___) לבין <strong>TM</strong> (ת.ז. ___). שני הצדדים נקראים "המייסדים".</p>
+      <p style="margin-top:8px;">המייסדים רוצים להקים חברה לפי חוקי מדינת ___ שתעסוק ב<strong>פיתוח ובניית פרויקטי resort</strong> ופעילויות קשורות כמפורט בנספח A.</p>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="section-block highlight-red">
+      <div class="block-title"><span class="r">⚠</span> בעיות</div>
+      <div class="block-content">
+        <ul>
+          <li><strong>TM = ישות אחת</strong> אבל בחתימות יש 4 אנשים (Chandet, Omer, Moshe, Jonathan)</li>
+          <li><strong>שם המדינה ריק</strong> — "State of ___"</li>
+          <li><strong>"retainment resort"</strong> — מילה שלא קיימת. כנראה הכוונה ל-"retention" או "retirement"</li>
+          <li><strong>אין אזכור לסולאר</strong> במבוא — רק resort</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section-block highlight-green">
+      <div class="block-title"><span class="g">✓</span> מה לתקן</div>
+      <div class="block-content">
+        <ul>
+          <li>להגדיר האם TM זו חברה או 4 יחידים</li>
+          <li>למלא שם מדינה: <strong>Thailand</strong></li>
+          <li>לתקן "retainment" → מה שהכוונה בפועל</li>
+          <li>להוסיף סולאר + אנרגיה להגדרת העסק</li>
+          <li>לפרט את כתובות הצדדים</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">2 / 20</div>
+</div>
+
+<!-- ==================== SLIDE 3: INTERPRETATION ==================== -->
+<div class="slide" data-slide="2">
+  <h2><span class="badge section">סעיף 1</span> פרשנות</h2>
+  <h3>כללי פרשנות — סעיף טכני</h3>
+
+  <div class="section-block">
+    <div class="block-title">מה כתוב (תרגום)</div>
+    <div class="block-content">
+      <ul>
+        <li>המבוא והנספחים הם חלק בלתי נפרד מההסכם</li>
+        <li>כותרות הסעיפים הן לנוחות בלבד — לא משפיעות על הפרשנות</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert green">
+    <strong class="green">סטטוס:</strong> סעיף סטנדרטי, תקין, אין מה לשנות.
+  </div>
+  <div class="slide-number">3 / 20</div>
+</div>
+
+<!-- ==================== SLIDE 4: INCORPORATION ==================== -->
+<div class="slide" data-slide="3">
+  <h2><span class="badge section">סעיף 2</span> הקמת החברה</h2>
+  <h3>רישום, מטרה, תקנון, וסדר עדיפויות</h3>
+
+  <div class="section-block">
+    <div class="block-title">מה כתוב (תרגום)</div>
+    <div class="block-content">
+      <ul>
+        <li><strong>2.1</strong> — עם החתימה, הצדדים יקימו חברה בשם "___ Ltd." או שם מוסכם אחר</li>
+        <li><strong>2.2</strong> — מטרת החברה: העסק + כל פעילות שהדירקטוריון יאשר</li>
+        <li><strong>2.3</strong> — התקנון יהיה כמפורט בנספח A (שחסר!)</li>
+        <li><strong>2.4</strong> — <strong>בסתירה בין ההסכם לתקנון — ההסכם גובר</strong></li>
+        <li><strong>2.5</strong> — אחרי הקמה, החברה תחתום על הסכם סופי ותהפוך לצד</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="section-block highlight-orange">
+      <div class="block-title"><span class="o">!</span> לשים לב</div>
+      <div class="block-content">
+        <ul>
+          <li><strong>נספח A (תקנון) לא מצורף</strong> — זה המסמך שקובע את כללי החברה בתאילנד. חייב לראות אותו</li>
+          <li>שם החברה ריק</li>
+          <li>"מטרה" רחבה — הדירקטוריון (רוב TM) יכול להוסיף כל פעילות</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section-block highlight-green">
+      <div class="block-title"><span class="g">✓</span> חיובי</div>
+      <div class="block-content">
+        <ul>
+          <li>סעיף 2.4 טוב — ההסכם הזה גובר על התקנון</li>
+          <li>מחייב את הצדדים לתקן תקנון אם יש סתירה</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">4 / 20</div>
+</div>
+
+<!-- ==================== SLIDE 5: SHARE CAPITAL ==================== -->
+<div class="slide" data-slide="4">
+  <h2><span class="badge section">סעיף 3</span> הון מניות + Vesting <span class="badge critical">קריטי</span></h2>
+  <h3>חלוקת מניות, זכויות, ו... vesting שלא קיים</h3>
+
+  <div class="section-block">
+    <div class="block-title">מה כתוב (תרגום)</div>
+    <div class="block-content">
+      <ul>
+        <li><strong>3.1</strong> — הון רשום: 100,000 THB, מחולק ל-1,000,000 מניות רגילות, 1 THB כל אחת</li>
+        <li><strong>3.2</strong> — כל מניה נותנת: זכות הצבעה, זכות לדיבידנד, זכות בפירוק — פרופורציונלית</li>
+        <li><strong>3.3</strong> — עם ההקמה: Kaniel 500,000 (50%), TM 500,000 (50%)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-block highlight-red">
+    <div class="block-title"><span class="r">⚠ בעיה קריטית #1: אין VESTING</span></div>
+    <div class="block-content">
+      <p>הכותרת אומרת "Vesting Schedule" אבל <strong class="r">אין שום מנגנון vesting בהסכם</strong>.</p>
+      <p>המשמעות: כל המניות ניתנות ביום הראשון. אם מישהו עוזב אחרי שבוע — שומר 50%.</p>
+    </div>
+  </div>
+
+  <div class="three-col" style="margin-top:12px;">
+    <div class="section-block" style="text-align:center;">
+      <div style="font-size:14px;color:var(--dim);">טעות בטבלה</div>
+      <div style="font-size:18px;font-weight:700;margin-top:6px;" class="r">"five hundred and ten thousand"</div>
+      <div style="font-size:13px;color:var(--dim);margin-top:4px;">המספר 500,000 אבל המילים 510,000</div>
+    </div>
+    <div class="section-block" style="text-align:center;">
+      <div style="font-size:14px;color:var(--dim);">מה צריך</div>
+      <div style="font-size:18px;font-weight:700;margin-top:6px;" class="g">Vesting 4 שנים + Cliff</div>
+      <div style="font-size:13px;color:var(--dim);margin-top:4px;">לשני הצדדים, Good/Bad Leaver</div>
+    </div>
+    <div class="section-block" style="text-align:center;">
+      <div style="font-size:14px;color:var(--dim);">TM נפרד</div>
+      <div style="font-size:18px;font-weight:700;margin-top:6px;" class="o">מה קורה אם 1 מ-4 עוזב?</div>
+      <div style="font-size:13px;color:var(--dim);margin-top:4px;">חלקו חוזר ל-pool? לשאר TM?</div>
+    </div>
+  </div>
+  <div class="slide-number">5 / 20</div>
+</div>
+
+<!-- ==================== SLIDE 6: SERVICES ==================== -->
+<div class="slide" data-slide="5">
+  <h2><span class="badge section">סעיף 4</span> תפקידים והעסקה <span class="badge warning">אזהרה</span></h2>
+  <h3>מי עושה מה, מתי מתחיל שכר, ומלכודת עובד-מעביד</h3>
+
+  <div class="section-block">
+    <div class="block-title">מה כתוב (תרגום)</div>
+    <div class="block-content">
+      <ul>
+        <li><strong>4.1</strong> — כל מייסד ישקיע את הידע, האנרגיה והניסיון שלו בעסקי החברה</li>
+        <li><strong>Kaniel = CEO</strong> — ניהול כללי, אסטרטגיה, תוכנית עסקית, גיוס, הכשרה, פיתוח עסקי</li>
+        <li><strong>TM = Development & Operations Lead</strong> — קרקע, תשתית, בנייה, כוח אדם, רשת קשרים</li>
+        <li><strong>4.2</strong> — שכר רק כשהחברה תגייס מספיק כסף (כפי שייקבע ע"י הדירקטוריון)</li>
+        <li><strong>4.3</strong> — אין יחסי עובד-מעביד. אם ייקבע שיש — המייסד ישפה את החברה</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="section-block highlight-red">
+      <div class="block-title"><span class="r">⚠</span> מה מסוכן פה</div>
+      <div class="block-content">
+        <ul>
+          <li><strong>שכר "כשיהיה כסף"</strong> — מי מחליט? הדירקטוריון שבו ל-TM רוב (2:1)</li>
+          <li><strong>סעיף 4.3 — שיפוי:</strong> אם רשות כלשהי תקבע שאתה עובד → <strong class="r">אתה משלם לחברה</strong></li>
+          <li>אתה CEO שעובד בחינם, בלי הגנות, בלי תאריך יעד לשכר</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section-block highlight-green">
+      <div class="block-title"><span class="g">✓</span> מה לדרוש</div>
+      <div class="block-content">
+        <ul>
+          <li><strong>שכר CEO מינימום מיום 1</strong> (גם אם נמוך — לרשום סכום)</li>
+          <li><strong>Milestones לעליית שכר:</strong> הכנסות X = שכר Y</li>
+          <li><strong>הוצאות מכוסות:</strong> טיסות, מגורים באיים, ציוד</li>
+          <li><strong>למחוק או לרכך סעיף 4.3</strong> — סיכון אישי גדול מדי</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-number">6 / 20</div>
+</div>
+
+<!-- ==================== SLIDE 7: BOARD ==================== -->
+<div class="slide" data-slide="6">
+  <h2><span class="badge section">סעיף 5</span> דירקטוריון <span class="badge critical">קריטי</span></h2>
+  <h3>מי שולט בחברה — הסעיף הכי חשוב בהסכם</h3>
+
+  <div class="section-block">
+    <div class="block-title">מה כתוב (תרגום)</div>
+    <div class="block-content">
+      <ul>
+        <li><strong>5.1</strong> — עד 5 (ארבעה) דירקטורים. כל בעל מניות עם 20%+ ממנה 1 דירקטור לכל 20%. <strong>Kaniel ממנה 1, TM ממנים 2</strong></li>
+        <li><strong>5.2</strong> — כל דירקטור מצביע לפי המניות של מי שמינה אותו. אם למנה 2 — מתחלקים</li>
+        <li><strong>5.3</strong> — החלטה עוברת ברוב רגיל של הנוכחים</li>
+        <li><strong>5.4</strong> — אפשר למנות יו"ר</li>
+        <li><strong>5.5</strong> — הדירקטוריון מנהל את כל עסקי החברה</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-block highlight-red">
+    <div class="block-title"><span class="r">⚠ בעיה קריטית #2: אתה במיעוט</span></div>
+    <div class="block-content">
+      <p>50% מניות אבל <strong class="r">1 דירקטור מול 2</strong>. TM שולט בכל החלטה: שכר, פיטורין, כיוון עסקי, הוצאות, גיוס.</p>
+      <p style="margin-top:8px;"><strong>גם טעות טכנית:</strong> כתוב "up to 5 (four)" — סתירה בין ספרה למילה.</p>
+    </div>
+  </div>
+
+  <div class="alert blue" style="margin-top:12px;">
+    <strong class="blue">הפתרון שלך:</strong>
+    דירקטוריון 2:1 — <strong>מקובל</strong>. אבל חייב להוסיף <strong>זכויות וטו (Protective Provisions)</strong>:
+    <ul style="list-style:none;padding:0;margin-top:8px;">
+      <li style="padding:3px 0;">🛡️ לא מפטרים/משנים תפקיד CEO בלי הסכמת Kaniel</li>
+      <li style="padding:3px 0;">🛡️ לא מדללים מניות בלי הסכמת Kaniel</li>
+      <li style="padding:3px 0;">🛡️ לא מוכרים החברה/נכסים מהותיים בלי הסכמת Kaniel</li>
+      <li style="padding:3px 0;">🛡️ לא משנים הסכם מייסדים/תקנון בלי הסכמת Kaniel</li>
+      <li style="padding:3px 0;">🛡️ לא לוקחים הלוואות מעל סכום מסוים בלי הסכמת Kaniel</li>
+      <li style="padding:3px 0;">🛡️ לא מכניסים שותף/משקיע חדש בלי הסכמת Kaniel</li>
+    </ul>
+  </div>
+  <div class="slide-number">7 / 20</div>
+</div>
+
+<!-- ==================== SLIDE 8: BOOKKEEPING ==================== -->
+<div class="slide" data-slide="7">
+  <h2><span class="badge section">סעיף 6</span> הנהלת חשבונות + חתימות <span class="badge critical">קריטי</span></h2>
+  <h3>ספרי חשבונות, חשבון בנק, ומי חותם</h3>
+
+  <div class="section-block">
+    <div class="block-title">מה כתוב (תרגום)</div>
+    <div class="block-content">
+      <ul>
+        <li><strong>6.1</strong> — החברה תנהל ספרים לפי חוק. כל המסמכים יישמרו במשרד</li>
+        <li><strong>6.2</strong> — חשבון בנק לפי החלטת דירקטוריון. כל ההכנסות נכנסות, כל ההוצאות יוצאות</li>
+        <li><strong>6.3</strong> — <strong>חתימה משותפת של Kaniel + נציג TM על הכל</strong>, ללא הגבלת סכום</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-block highlight-red">
+    <div class="block-title"><span class="r">⚠ בעיה קריטית #3: חתימה על הכל</span></div>
+    <div class="block-content">
+      <p>כל פעולה — גם רכש של 1,000 באט — דורשת חתימה כפולה. <strong class="r">זה ישתק את התפעול.</strong></p>
+      <p style="margin-top:4px;">בנוסף: <strong>מי מ-TM חותם?</strong> ההסכם אומר "representative designated by TM" אבל לא מגדיר מי.</p>
+    </div>
+  </div>
+
+  <div class="section-block highlight-green">
+    <div class="block-title"><span class="g">✓</span> התיקון שלך</div>
+    <div class="block-content">
+      <ul>
+        <li><strong>עד 500,000 THB</strong> (~₪50K) → CEO חותם לבד</li>
+        <li><strong>500K - 2M THB</strong> → CEO + נציג TM אחד מוגדר</li>
+        <li><strong>מעל 2M THB</strong> (~₪200K) → אישור דירקטוריון מלא</li>
+        <li><strong>לציין בשם</strong> מי הנציג המוסמך של TM + ממלא מקום</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-number">8 / 20</div>
+</div>
+
+<!-- ==================== SLIDE 9: FINANCING ==================== -->
+<div class="slide" data-slide="8">
+  <h2><span class="badge section">סעיף 7</span> מימון + זכות קדימה</h2>
+  <h3>Pre-emptive Rights — מה קורה כשמגייסים כסף</h3>
+
+  <div class="section-block">
+    <div class="block-title">מה כתוב (תרגום)</div>
+    <div class="block-content">
+      <ul>
+        <li><strong>7.1</strong> — אם החברה רוצה להנפיק ני"ע חדשים → הודעה של 14 יום לכל בעל מניות עם 5%+</li>
+        <li><strong>7.2</strong> — כל בעל מניות יכול לקנות את חלקו היחסי (pro-rata) + את החלק של מי שוויתר</li>
+        <li><strong>7.3</strong> — אם לא קנו הכל → החברה יכולה למכור למשקיע תוך 90 יום, לא בתנאים טובים יותר</li>
+        <li><strong>7.4</strong> — חריגים: אופציות עובדים, פיצול מניות, רכישת חברה</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert green">
+    <strong class="green">סטטוס:</strong> סעיף סטנדרטי וטוב. מגן משני הצדדים מדילול. ה-14 יום סבירים, ה-90 יום סבירים.
+  </div>
+
+  <div class="alert orange" style="margin-top:8px;">
+    <strong class="orange">שים לב:</strong> אתה אמרת שאתה <strong>לא מכניס כסף</strong>. אם יהיה גיוס ואתה לא תשתתף — תדולל. צריך לשקול סעיף <strong>Anti-Dilution</strong> בסיסי, או לפחות רצפה של 30% minimum.
+  </div>
+  <div class="slide-number">9 / 20</div>
+</div>
+
+<!-- ==================== SLIDE 10: TRANSFER GENERAL ==================== -->
+<div class="slide" data-slide="9">
+  <h2><span class="badge section">סעיף 8.1-8.2</span> העברת מניות — כללי</h2>
+  <h3>מי יכול למכור, למי, ואיך</h3>
+
+  <div class="section-block">
+    <div class="block-title">מה כתוב (תרגום)</div>
+    <div class="block-content">
+      <ul>
+        <li><strong>8.1</strong> — <strong>כל העברת מניות דורשת אישור דירקטוריון</strong> (לפי שיקול דעתו הבלעדי)</li>
+        <li>הדירקטוריון יכול לסרב אם: (א) מעביר למתחרה, (ב) מעל 35 בעלי מניות, (ג) מפר הסכם</li>
+        <li><strong>8.2</strong> — כל העברה דורשת מסמך כתוב, חתימת שני הצדדים, והתחייבות הקונה לכללי ההסכם</li>
+        <li><strong>Permitted Transferee</strong> — מותר להעביר ל: חברה קשורה, בן משפחה, יורש, נאמן</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert orange">
+    <strong class="orange">בעיה:</strong> אישור דירקטוריון = <strong>TM מחליטים (2:1)</strong>. אם אתה רוצה למכור/להעביר מניות — TM יכולים לחסום. אם TM רוצים — הם מאשרים לעצמם.
+    <br><strong>פתרון:</strong> העברה לPermitted Transferee לא צריכה אישור, או לדרוש אישור <strong>הדדי</strong> (גם Kaniel מאשר).
+  </div>
+  <div class="slide-number">10 / 20</div>
+</div>
+
+<!-- ==================== SLIDE 11: ROFR ==================== -->
+<div class="slide" data-slide="10">
+  <h2><span class="badge section">סעיף 8.3</span> זכות סירוב ראשונה (ROFR)</h2>
+  <h3>Right of First Refusal — קודם מציעים לשותף</h3>
+
+  <div class="section-block">
+    <div class="block-title">מה כתוב (תרגום)</div>
+    <div class="block-content">
+      <ul>
+        <li>אם מייסד רוצה למכור מניות → חייב קודם להציע לשאר בעלי המניות</li>
+        <li>ההצעה כוללת: זהות הקונה, כמות, מחיר, תנאים, העתק הסכם</li>
+        <li><strong>14 יום</strong> לענות — לקנות את החלק היחסי שלך (+ חלק של מי שוויתר)</li>
+        <li>אם לא קנו הכל → המוכר יכול למכור לקונה החיצוני תוך <strong>60 יום</strong>, לא בתנאים טובים יותר</li>
+        <li>אם לא מכר ב-60 יום → חייב להתחיל את התהליך מחדש</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert green">
+    <strong class="green">סטטוס:</strong> סעיף סטנדרטי וטוב. מגן על שני הצדדים. 14+60 יום סבירים.
+  </div>
+
+  <div class="alert blue" style="margin-top:8px;">
+    <strong class="blue">נקודה חשובה:</strong> אתה אמרת שלא מכניס כסף. אם TM ירצו למכור ואתה לא תוכל לקנות — הם מכניסים שותף חיצוני. ודא שיש <strong>Tag-Along</strong> (סעיף הבא) שמגן עליך.
+  </div>
+  <div class="slide-number">11 / 20</div>
+</div>
+
+<!-- ==================== SLIDE 12: TAG-ALONG ==================== -->
+<div class="slide" data-slide="11">
+  <h2><span class="badge section">סעיף 8.4</span> Tag-Along — זכות הצטרפות</h2>
+  <h3>אם הם מוכרים — גם אני יכול למכור</h3>
+
+  <div class="section-block">
+    <div class="block-title">מה כתוב (תרגום)</div>
+    <div class="block-content">
+      <ul>
+        <li>אם מייסד מוכר ולא הפעלת ROFR → יכול <strong>לדרוש שהקונה יקנה גם את המניות שלך</strong></li>
+        <li>14 יום להודיע, באותו מחיר ותנאים</li>
+        <li>המוכר <strong>חייב להשיג הסכמת הקונה</strong> — אם הקונה מסרב, המכירה לא מתקיימת</li>
+        <li>לא חל על העברה ל-Permitted Transferee</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert green">
+    <strong class="green">סטטוס:</strong> סעיף חשוב ומגן עליך. אם TM מוכרים — אתה לא נשאר תקוע עם שותף שלא בחרת. מנוסח טוב.
+  </div>
+  <div class="slide-number">12 / 20</div>
+</div>
+
+<!-- ==================== SLIDE 13: BRING-ALONG ==================== -->
+<div class="slide" data-slide="12">
+  <h2><span class="badge section">סעיף 8.5</span> Bring-Along — מכירה כפויה</h2>
+  <h3>Drag-Along — אם 70% רוצים למכור, כולם מוכרים</h3>
+
+  <div class="section-block">
+    <div class="block-title">מה כתוב (תרגום)</div>
+    <div class="block-content">
+      <ul>
+        <li>אם בעלי <strong>70%+ מהמניות</strong> מסכימים למכור את הכל לקונה → שאר בעלי המניות <strong>חייבים למכור גם</strong></li>
+        <li>באותו מחיר ותנאים כמו הרוב</li>
+        <li>כולל: הצבעה בעד, חתימה על מסמכי מכירה, escrow</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert blue">
+    <strong class="blue">ניתוח:</strong> ב-50/50 — <strong>אף צד לא יכול להפעיל את זה לבד</strong> (צריך 70%). אז כרגע זה לא מסוכן. אבל אם מישהו ידולל ל-30% — הצד השני יכול לכפות מכירה. סעיף סטנדרטי.
+  </div>
+  <div class="slide-number">13 / 20</div>
+</div>
+
+<!-- ==================== SLIDE 14: CONFIDENTIALITY ==================== -->
+<div class="slide" data-slide="13">
+  <h2><span class="badge section">סעיף 9.1</span> סודיות</h2>
+  <h3>שמירה על מידע חסוי — ללא הגבלת זמן</h3>
+
+  <div class="section-block">
+    <div class="block-title">מה כתוב (תרגום)</div>
+    <div class="block-content">
+      <ul>
+        <li>כל מייסד מתחייב לשמור בסודיות מוחלטת כל מידע הקשור לחברה</li>
+        <li>כולל: קונספטים, טכניקות, תוכנות, נוסחאות, תוכניות שיווק, מידע כספי, רשימות לקוחות</li>
+        <li><strong>ללא הגבלת זמן</strong> — גם אחרי עזיבה</li>
+        <li>לא להשתמש במידע לכל מטרה מלבד עבודה עבור החברה</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert green">
+    <strong class="green">סטטוס:</strong> סעיף סטנדרטי. "ללא הגבלת זמן" קצת חזק אבל מקובל לסודות מסחריים. תקין.
+  </div>
+  <div class="slide-number">14 / 20</div>
+</div>
+
+<!-- ==================== SLIDE 15: NON-COMPETE ==================== -->
+<div class="slide" data-slide="14">
+  <h2><span class="badge section">סעיף 9.2</span> אי-תחרות <span class="badge warning">אזהרה</span></h2>
+  <h3>Non-Compete — 24 חודשים, רחב מדי</h3>
+
+  <div class="section-block">
+    <div class="block-title">מה כתוב (תרגום)</div>
+    <div class="block-content">
+      <ul>
+        <li>כל עוד אתה (א) נותן שירותים ו/או (ב) בעל מניות + <strong>24 חודשים אחרי</strong></li>
+        <li>אסור: לעסוק ב"מוצרים דומים או תחרותיים" — ישירות או בעקיפין</li>
+        <li>חריג: מותר להחזיק עד 5% ממניות חברה ציבורית</li>
+        <li>אסור: לפנות לעובדים/יועצים של החברה 12 חודשים אחרי עזיבה</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-block highlight-red">
+    <div class="block-title"><span class="r">⚠ בעיות</span></div>
+    <div class="block-content">
+      <ul>
+        <li><strong>חד-צדדי:</strong> חל על "כל מייסד" אבל בפועל TM הם 4 אנשים — האם חל על כולם?</li>
+        <li><strong>"products similar or competitive"</strong> — זה כולל <strong class="r">כל עסק סולארי</strong>. Navitas שלך!</li>
+        <li><strong>24 חודשים</strong> — ארוך. 12 יותר סביר</li>
+        <li><strong>אין הגבלה גיאוגרפית</strong> — חל על כל העולם?</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-block highlight-green">
+    <div class="block-title"><span class="g">✓</span> מה אתה רוצה</div>
+    <div class="block-content">
+      <ul>
+        <li><strong>הדדי</strong> — חל גם על TM ועל כל 4 החברים בנפרד</li>
+        <li><strong>גיאוגרפי:</strong> רק האיים בתאילנד. מתרחב רק בהסכמה הדדית</li>
+        <li><strong>תחום:</strong> רק resort + solar combo. לא כל סולאר</li>
+        <li><strong>משך:</strong> 12 חודשים (לא 24)</li>
+        <li><strong>חריג מפורש:</strong> Navitas, Solar OS, וכל עסקי הקיימים של Kaniel</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-number">15 / 20</div>
+</div>
+
+<!-- ==================== SLIDE 16: GOVERNING LAW ==================== -->
+<div class="slide" data-slide="15">
+  <h2><span class="badge section">סעיף 10</span> דין חל + שיפוט</h2>
+  <h3>איזה חוק שולט ואיפה פותרים מחלוקות</h3>
+
+  <div class="section-block">
+    <div class="block-title">מה כתוב (תרגום)</div>
+    <div class="block-content">
+      <ul>
+        <li>ההסכם כפוף <strong>באופן בלעדי</strong> לחוקי מדינת ___</li>
+        <li>כל צד מוותר על תחולת חוק אחר</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-block highlight-red">
+    <div class="block-title"><span class="r">⚠ ריק!</span></div>
+    <div class="block-content">
+      <p>שם המדינה לא מולא. זה <strong class="r">הסעיף הכי חשוב שלא מולא</strong> — הוא קובע איזה חוק חל, איפה תובעים, ומי מפרש.</p>
+    </div>
+  </div>
+
+  <div class="section-block highlight-green">
+    <div class="block-title"><span class="g">✓</span> ההמלצה שלך</div>
+    <div class="block-content">
+      <ul>
+        <li><strong>דין:</strong> חוק תאילנדי (החברה תאילנדית)</li>
+        <li><strong>בוררות:</strong> THAC (Thai Arbitration Center) או SIAC (Singapore)</li>
+        <li><strong>שפה:</strong> אנגלית כגרסה מחייבת</li>
+        <li><strong>שיפוט:</strong> בתי משפט תאילנדיים כ-fallback</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-number">16 / 20</div>
+</div>
+
+<!-- ==================== SLIDE 17: MISCELLANEOUS ==================== -->
+<div class="slide" data-slide="16">
+  <h2><span class="badge section">סעיף 11</span> שונות</h2>
+  <h3>סעיפים כלליים — רובם סטנדרטיים</h3>
+
+  <div class="section-block">
+    <div class="block-title">מה כתוב (תרגום)</div>
+    <div class="block-content">
+      <ul>
+        <li><strong>11.1</strong> — מניות של צד + Permitted Transferees נספרות ביחד לצורך זכויות</li>
+        <li><strong>11.2</strong> — ההסכם מחליף כל הסכם קודם בנושא</li>
+        <li><strong>11.3</strong> — שינויים רק בכתב עם חתימת כל הצדדים</li>
+        <li><strong>11.4</strong> — ההסכם מחייב יורשים ומחליפים. אסור להעביר זכויות בלי הסכמה</li>
+        <li><strong>11.5</strong> — סעיף לא אכיף → שאר ההסכם תקף + ימצאו תחליף</li>
+        <li><strong>11.6</strong> — ויתור על זכות חייב להיות בכתב</li>
+        <li><strong>11.7</strong> — הודעות: דואר רשום (7 ימים), שליח מהיר (2 ימים), יד ליד (מיידי), פקס/מייל (מיידי)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert green">
+    <strong class="green">סטטוס:</strong> סעיפים סטנדרטיים, תקינים. שים לב שסעיף 11.4 אומר שמייסד לא יכול להעביר <strong>זכויות מייסד</strong> (כמו veto) גם אם מעביר מניות — זה טוב בשבילך.
+  </div>
+  <div class="slide-number">17 / 20</div>
+</div>
+
+<!-- ==================== SLIDE 18: WHAT'S MISSING ==================== -->
+<div class="slide" data-slide="17">
+  <h2><span class="badge new">חסר</span> סעיפים שלא קיימים בהסכם</h2>
+  <h3>6 דברים שחייבים להוסיף</h3>
+
+  <div class="two-col">
+    <div class="section-block highlight-purple">
+      <div class="block-title"><span class="p">1</span> קניין רוחני (IP Assignment)</div>
+      <div class="block-content">כל IP שנוצר → שייך לחברה. מותג, עיצוב, תוכנה, שיטות עבודה. בלי זה, מי שעוזב לוקח הכל.</div>
+    </div>
+    <div class="section-block highlight-purple">
+      <div class="block-title"><span class="p">2</span> מימון ראשוני</div>
+      <div class="block-content"><strong>Kaniel: אפס כסף (Sweat Equity).</strong> TM: הלוואות בעלים, ציוד, משרד, תשתית. לתעד סכומים, תנאים, לוח זמנים להחזר.</div>
+    </div>
+    <div class="section-block highlight-purple">
+      <div class="block-title"><span class="p">3</span> מנגנון Deadlock</div>
+      <div class="block-content">50/50 = אפשרות שיתוק. חייב: 30 יום משא ומתן → 60 יום גישור → Texas Shootout (buy-sell).</div>
+    </div>
+    <div class="section-block highlight-purple">
+      <div class="block-title"><span class="p">4</span> פירוק / Exit</div>
+      <div class="block-content">מה קורה אם הפרויקט נכשל? סדר עדיפויות בפירוק, חלוקת נכסים, מנגנון voluntary dissolution.</div>
+    </div>
+    <div class="section-block highlight-purple">
+      <div class="block-title"><span class="p">5</span> תרומות הצדדים (Exhibit)</div>
+      <div class="block-content">נספח מפורט: Kaniel מביא ___. TM מביאים ___. מונע ויכוחים עתידיים על "מי תרם מה".</div>
+    </div>
+    <div class="section-block highlight-purple">
+      <div class="block-title"><span class="p">6</span> הסכם הפעלה (Operating)</div>
+      <div class="block-content">תקציב, חלוקת רווחים, reserve fund, תהליך אישור הוצאות, דיווח כספי תקופתי.</div>
+    </div>
+  </div>
+  <div class="slide-number">18 / 20</div>
+</div>
+
+<!-- ==================== SLIDE 19: TM STRUCTURE ==================== -->
+<div class="slide" data-slide="18">
+  <h2><span class="badge critical">שאלה פתוחה</span> מבנה TM — מי הם בעצם?</h2>
+  <h3>4 אנשים, ישות אחת, אפס שקיפות</h3>
+
+  <div style="display:flex;gap:16px;margin-bottom:20px;">
+    <div class="section-block" style="flex:1;text-align:center;">
+      <div style="font-size:28px;font-weight:900;">Chandet</div>
+      <div style="color:var(--dim);font-size:13px;">תפקיד? אחוז?</div>
+    </div>
+    <div class="section-block" style="flex:1;text-align:center;">
+      <div style="font-size:28px;font-weight:900;">Omer</div>
+      <div style="color:var(--dim);font-size:13px;">תפקיד? אחוז?</div>
+    </div>
+    <div class="section-block" style="flex:1;text-align:center;">
+      <div style="font-size:28px;font-weight:900;">Moshe</div>
+      <div style="color:var(--dim);font-size:13px;">תפקיד? אחוז?</div>
+    </div>
+    <div class="section-block" style="flex:1;text-align:center;">
+      <div style="font-size:28px;font-weight:900;">Jonathan</div>
+      <div style="color:var(--dim);font-size:13px;">תפקיד? אחוז?</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="section-block highlight-red">
+      <div class="block-title"><span class="r">⚠</span> שאלות שחייבים תשובה</div>
+      <div class="block-content">
+        <ul>
+          <li>מי מחזיק כמה בתוך TM?</li>
+          <li>האם TM = חברה רשומה? שותפות? ארבעה יחידים?</li>
+          <li>מי מחליט בשם TM? פה אחד? רוב?</li>
+          <li>האם יש הסכם פנימי בין 4 חברי TM?</li>
+          <li>מי ה-2 דירקטורים שTM ממנים?</li>
+          <li>מי "representative designated by TM" לחתימות?</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section-block highlight-orange">
+      <div class="block-title"><span class="o">!</span> סיכונים</div>
+      <div class="block-content">
+        <ul>
+          <li>אם חבר TM עוזב — מה קורה ל-50%?</li>
+          <li>אם חבר TM מוכר לגורם עוין — השפעה ישירה על החברה</li>
+          <li>אם TM מפוצלים פנימית — שיתוק</li>
+          <li>שינוי מבנה פנימי ב-TM = שינוי שליטה de facto</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert blue">
+    <strong class="blue">מה לדרוש:</strong>
+    גילוי מלא של המבנה + הסכם TM הפנימי. סעיף שכל שינוי במבנה TM דורש הודעה + הסכמה. אם חבר עוזב — מנגנון buyback פנימי שלא משפיע על החברה המשותפת.
+  </div>
+  <div class="slide-number">19 / 20</div>
+</div>
+
+<!-- ==================== SLIDE 20: SUMMARY ==================== -->
+<div class="slide" data-slide="19">
+  <h2>סיכום — צ'קליסט לפני חתימה</h2>
+
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;">
+    <div class="section-block" style="text-align:center;padding:16px;">
+      <div style="font-size:36px;font-weight:900;" class="r">5</div>
+      <div style="font-size:12px;color:var(--dim);">קריטי — חייב</div>
+    </div>
+    <div class="section-block" style="text-align:center;padding:16px;">
+      <div style="font-size:36px;font-weight:900;" class="o">3</div>
+      <div style="font-size:12px;color:var(--dim);">אזהרות</div>
+    </div>
+    <div class="section-block" style="text-align:center;padding:16px;">
+      <div style="font-size:36px;font-weight:900;" class="p">6</div>
+      <div style="font-size:12px;color:var(--dim);">חסרים</div>
+    </div>
+    <div class="section-block" style="text-align:center;padding:16px;">
+      <div style="font-size:36px;font-weight:900;" class="g">8</div>
+      <div style="font-size:12px;color:var(--dim);">סעיפים תקינים</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="section-block highlight-red" style="margin-bottom:8px;padding:14px 18px;">
+        <div class="block-content" style="font-size:14px;"><strong class="r">1.</strong> דירקטוריון 2:1 + זכויות וטו ל-CEO</div>
+      </div>
+      <div class="section-block highlight-red" style="margin-bottom:8px;padding:14px 18px;">
+        <div class="block-content" style="font-size:14px;"><strong class="r">2.</strong> הוסף Vesting — 4 שנים, cliff שנה, שני הצדדים</div>
+      </div>
+      <div class="section-block highlight-red" style="margin-bottom:8px;padding:14px 18px;">
+        <div class="block-content" style="font-size:14px;"><strong class="r">3.</strong> חתימות: עד 500K CEO לבד, מעל CEO+TM</div>
+      </div>
+      <div class="section-block highlight-red" style="margin-bottom:8px;padding:14px 18px;">
+        <div class="block-content" style="font-size:14px;"><strong class="r">4.</strong> הגנות CEO — לא ניתן לפטר בלי הסכמה</div>
+      </div>
+      <div class="section-block highlight-red" style="margin-bottom:8px;padding:14px 18px;">
+        <div class="block-content" style="font-size:14px;"><strong class="r">5.</strong> שקיפות מבנה TM + מנגנון שינויים</div>
+      </div>
+    </div>
+    <div>
+      <div class="section-block highlight-purple" style="margin-bottom:8px;padding:14px 18px;">
+        <div class="block-content" style="font-size:14px;"><strong class="p">+</strong> IP Assignment — קניין רוחני לחברה</div>
+      </div>
+      <div class="section-block highlight-purple" style="margin-bottom:8px;padding:14px 18px;">
+        <div class="block-content" style="font-size:14px;"><strong class="p">+</strong> מימון: Kaniel=0, TM=הלוואות+ציוד+תשתית</div>
+      </div>
+      <div class="section-block highlight-purple" style="margin-bottom:8px;padding:14px 18px;">
+        <div class="block-content" style="font-size:14px;"><strong class="p">+</strong> Deadlock — משא ומתן → גישור → buy-sell</div>
+      </div>
+      <div class="section-block highlight-purple" style="margin-bottom:8px;padding:14px 18px;">
+        <div class="block-content" style="font-size:14px;"><strong class="p">+</strong> שכר CEO מיום 1 + milestones</div>
+      </div>
+      <div class="section-block highlight-orange" style="margin-bottom:8px;padding:14px 18px;">
+        <div class="block-content" style="font-size:14px;"><strong class="o">⚡</strong> Non-Compete: הדדי, רק איים, 12 חודש, חריג Navitas</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert blue" style="margin-top:8px;">
+    <strong class="blue">הצעד הבא:</strong>
+    לחדד את הנקודות → לנסח הודעה מסודרת ל-TM → לשלוח לעו"ד לניסוח סופי.
+    <strong>אל תחתום לפני שה-5 קריטיים + Deadlock + שכר CEO מסודרים.</strong>
+  </div>
+  <div class="slide-number">20 / 20</div>
+</div>
+
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <button id="prevBtn" onclick="nav(-1)" disabled>→ הקודם</button>
+  <div class="dots" id="dots"></div>
+  <button id="nextBtn" onclick="nav(1)">הבא ←</button>
+</div>
+</div>
+
+<script>
+let c=0;const s=document.querySelectorAll('.slide'),t=s.length,d=document.getElementById('dots'),p=document.getElementById('progress');
+for(let i=0;i<t;i++){const dot=document.createElement('div');dot.className='dot'+(i===0?' active':'');dot.onclick=()=>go(i);d.appendChild(dot);}
+function go(n){s[c].classList.remove('active');d.children[c].classList.remove('active');c=n;s[c].classList.add('active');d.children[c].classList.add('active');document.getElementById('prevBtn').disabled=c===0;document.getElementById('nextBtn').disabled=c===t-1;p.style.width=((c+1)/t*100)+'%';s[c].scrollTop=0;}
+function nav(dir){const n=c+dir;if(n>=0&&n<t)go(n);}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')nav(1);if(e.key==='ArrowRight')nav(-1);});
+</script>
+</body>
+</html>
